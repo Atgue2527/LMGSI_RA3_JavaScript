@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ca">
+    <head>
+        <meta charset="UTF-8">
+        <title>Endevina el Número</title>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div>
+                <h2>Número d'intents</h2>
+                <input type="number" id="intents" min="1" max="20">
+                <button class="btn" onclick="guardarIntents()">Guardar</button>
+            </div>
+            <button class="btn" onclick="reinicia()">Reinicia!</button>
+        </header>
+        <main class="zona-principal">
+            <section>
+                <h2>Endevina el número entre 1 i 100!</h2>
+
+                <article class="zona-joc">
+                    <div>
+                        <input class="guess" id="numeroUsuari" type="number" min="1" max="100">
+                        <button class="btn" onclick="jugar()">Prova</button>
+                    </div>
+
+                    <div>
+                        <p id="intentsRestants">Intents restants: 0</p>
+                    </div>
+                </article>
+
+                <p class="zona-missatge" id="missatge">Comencem la partida!!</p>
+            </section>
+        </main>
+        <script>
+            let intentsMaxims;
+            let numeroSecret;
+            let intentsFets = 0;
+
+            function guardarIntents() {
+                intentsMaxims = parseInt(document.getElementById("intents").value);
+
+                if (intentsMaxims > 0) {
+                    numeroSecret = Math.floor(Math.random() * 100) + 1;
+                    intentsFets = 0;
+
+                    document.getElementById("intentsRestants").textContent =
+                        "Intents restants: " + intentsMaxims;
+
+                    document.getElementById("missatge").textContent =
+                        "Intents guardats correctament";
+
+                    document.body.style.backgroundColor = "";
+                    console.log("Número secret:", numeroSecret);
+                } else {
+                    document.getElementById("missatge").textContent =
+                        "Els intents han de ser majors que 0";
+                }
+            }
+
+            function jugar() {
+                let numeroUsuari = parseInt(document.getElementById("numeroUsuari").value);
+
+                if (numeroUsuari <= 1 || numeroUsuari >= 100) {
+                    document.getElementById("missatge").textContent =
+                        "Introdueix un número entre 1 i 100";
+                    return;
+                }
+
+                intentsFets++;
+
+                let intentsRestants = intentsMaxims - intentsFets;
+                document.getElementById("intentsRestants").textContent =
+                    "Intents restants: " + intentsRestants;
+
+                if (numeroUsuari === numeroSecret) {
+                    document.getElementById("missatge").textContent =
+                        "Correcte, has endevinat el número";
+                    document.body.style.backgroundColor = "green";
+
+                } else if (intentsRestants === 0) {
+                    document.getElementById("missatge").textContent =
+                        "Has perdut! El número era " + numeroSecret;
+                    document.body.style.backgroundColor = "red";
+
+                } else if (numeroUsuari > numeroSecret) {
+                    document.getElementById("missatge").textContent =
+                        "El número secret és més PETIT";
+
+                } else {
+                    document.getElementById("missatge").textContent =
+                        "El número secret és més GRAN";
+                }
+            }
+
+            function reinicia() {
+                intentsMaxims = 0;
+                intentsFets = 0;
+                numeroSecret = null;
+
+                document.getElementById("intents").value = "";
+                document.getElementById("numeroUsuari").value = "";
+
+                document.getElementById("intentsRestants").textContent =
+                    "Intents restants: 0";
+
+                document.getElementById("missatge").textContent =
+                    "Comencem la partida!!";
+
+                document.body.style.backgroundColor = "";
+            }
+        </script>
+    </body>
+</html>
